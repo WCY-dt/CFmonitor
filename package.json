@@ -7,7 +7,7 @@
     "dev": "cd dashboard && npm run dev",
     "build": "cd dashboard && npm run build",
     "deploy:worker": "cd worker && wrangler deploy",
-    "deploy:dashboard": "cd dashboard && wrangler pages deploy dist",
+    "deploy:dashboard": "cd dashboard && wrangler pages deploy dist --project-name=cf-monitor",
     "db:create": "cd worker && wrangler d1 create cf-monitor-db",
     "db:migrate": "cd worker && wrangler d1 migrations apply cf-monitor-db"
   },

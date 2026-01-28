@@ -83,15 +83,34 @@ VITE_APP_ID=your-app-id
 VITE_API_URL=https://cf-monitor-api.your-subdomain.workers.dev/api
 ```
 
-### 3.3 构建并部署
+### 3.3 构建
 
 ```bash
-# 构建
 npm run build
-
-# 部署到 Cloudflare Pages
-npx wrangler pages deploy dist
 ```
+
+### 3.4 部署到 Cloudflare Pages
+
+**重要提示：** 为避免创建重复项目，请务必使用 `--project-name` 参数指定项目名称。
+
+首次部署时，如果项目不存在，需要先创建：
+
+```bash
+# 创建项目（仅首次需要）
+npx wrangler pages project create cf-monitor --production-branch=main
+```
+
+然后部署：
+
+```bash
+# 部署到指定项目
+npx wrangler pages deploy dist --project-name=cf-monitor
+```
+
+**注意：**
+- 项目名称 `cf-monitor` 对应的生产域名为 `cf-monitor.pages.dev`
+- 如果使用不同的项目名称，生产域名也会相应变化
+- 每次部署都应使用 `--project-name=cf-monitor` 参数，避免因冲突创建新项目
 
 或者使用 Cloudflare Pages 连接 GitHub 仓库自动部署。
 
@@ -161,10 +180,37 @@ wrangler deploy
 cd dashboard
 npm install
 npm run build
-npx wrangler pages deploy dist
+
+# 部署到现有项目（务必指定 --project-name）
+npx wrangler pages deploy dist --project-name=cf-monitor
 ```
 
+**重要：** 每次部署都使用 `--project-name=cf-monitor` 确保更新到正确的项目，而不是创建新项目。
+
 ## 故障排查
+
+### Dashboard 部署时创建重复项目
+
+如果发现每次部署都创建了新的项目，或者有多个类似的项目名称：
+
+**原因：** 部署时没有指定 `--project-name` 参数，导致 Wrangler 自动创建新项目。
+
+**解决方案：**
+
+1. 检查现有项目列表：
+   ```bash
+   npx wrangler pages project list
+   ```
+
+2. 删除不需要的项目（如果有的话）：
+   ```bash
+   npx wrangler pages project delete <project-name>
+   ```
+
+3. 始终使用 `--project-name` 参数部署：
+   ```bash
+   npx wrangler pages deploy dist --project-name=cf-monitor
+   ```
 
 ### Worker 部署失败
 

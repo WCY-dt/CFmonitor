@@ -76,9 +76,14 @@ cp .env.example .env
 # 构建
 npm run build
 
-# 部署到 Cloudflare Pages
-wrangler pages deploy dist
+# 创建 Pages 项目（仅首次需要）
+npx wrangler pages project create cf-monitor --production-branch=main
+
+# 部署到 Cloudflare Pages（务必指定项目名称）
+npx wrangler pages deploy dist --project-name=cf-monitor
 ```
+
+**注意：** 使用 `--project-name=cf-monitor` 确保部署到正确的项目，避免创建重复项目。生产域名为 `cf-monitor.pages.dev`。
 
 ### 3. 接入应用
 
@@ -125,12 +130,14 @@ curl "https://your-worker.workers.dev/api/analytics?appId=your-app-id"
 
 ### 环境变量 (Worker)
 
-在 `worker/wrangler.toml` 中配置：
+在 `worker/wrangler.toml` 中配置 CORS 源：
 
 ```toml
 [vars]
-CORS_ORIGIN = "https://your-dashboard.pages.dev"
+CORS_ORIGIN = "https://cf-monitor.pages.dev"  # 根据实际项目名称设置
 ```
+
+如果使用不同的项目名称，域名格式为：`<project-name>.pages.dev`
 
 ## 数据维度
 
