@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, computed } from 'vue'
-import { PhDesktop, PhUsers, PhUser, PhCalendar, PhPlus, PhEye, PhLightning, PhChartLineUp, PhMonitor, PhNumberFour, PhWarningCircle, PhCheckCircle, PhTrendUp } from '@phosphor-icons/vue'
+import { PhDesktop, PhUsers, PhUser, PhCalendar, PhPlus, PhEye, PhLightning, PhMonitor, PhWarningCircle } from '@phosphor-icons/vue'
 import { analyticsApi, type AnalyticsData } from '../api'
 import MetricCard from '../components/MetricCard.vue'
 import TrendChart from '../components/TrendChart.vue'
@@ -67,23 +67,23 @@ onMounted(() => {
   <div class="min-h-screen bg-slate-900">
     <div class="p-4 md:p-8 max-w-7xl mx-auto">
       <!-- Header -->
-      <div class="mb-8 md:mb-12">
+      <div class="mb-6">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <h1 class="text-4xl md:text-5xl font-bold text-slate-100 mb-3">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-100 mb-2">
               数据统计中心
             </h1>
-            <p class="text-slate-400 text-lg">实时监控桌面应用的关键指标</p>
+            <p class="text-slate-400">实时监控桌面应用的关键指标</p>
           </div>
 
           <!-- Date Range Selector -->
-          <div class="flex bg-slate-800 rounded-xl p-1.5 border border-slate-700">
+          <div class="flex bg-slate-800 rounded-xl p-1 border border-slate-700">
             <button
               v-for="option in dateRangeOptions"
               :key="option.value"
               @click="handleDateRangeChange(option.value)"
               :class="[
-                'px-4 md:px-6 py-2.5 rounded-lg text-sm font-medium transition-colors',
+                'px-4 md:px-5 py-2 rounded-lg text-sm font-medium transition-colors',
                 dateRange === option.value
                   ? 'bg-blue-600 text-white'
                   : 'text-slate-300 hover:text-white hover:bg-slate-700'
@@ -112,7 +112,7 @@ onMounted(() => {
       <!-- Content -->
       <div v-if="!loading && data">
         <!-- Overview Metrics -->
-        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 md:gap-6 mb-8 md:mb-12">
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 md:gap-4 mb-6">
           <MetricCard
             title="总装机量"
             :value="data.overview.totalDevices"
@@ -175,88 +175,52 @@ onMounted(() => {
         <!-- Charts (only show when there's data) -->
         <div v-if="data.overview.totalDevices > 0">
           <!-- Quick Stats -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-8">
-            <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700">
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="text-blue-400 text-sm font-medium mb-1">活跃度</p>
-                  <p class="text-3xl font-bold text-white">{{ data.overview.dau }}</p>
-                  <p class="text-slate-400 text-sm mt-1">日活跃用户</p>
-                </div>
-                <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center">
-                  <PhUser :size="24" class="text-blue-400" />
-                </div>
-              </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 mb-5">
+            <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
+              <p class="text-blue-400 text-xs font-medium mb-1">活跃度</p>
+              <p class="text-2xl font-bold text-white">{{ data.overview.dau }}</p>
+              <p class="text-slate-400 text-xs mt-1">日活跃用户</p>
             </div>
 
-            <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700">
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="text-green-400 text-sm font-medium mb-1">留存率</p>
-                  <p class="text-3xl font-bold text-white">{{ data.overview.mau > 0 ? Math.round((data.overview.wau / data.overview.mau) * 100) : 0 }}%</p>
-                  <p class="text-slate-400 text-sm mt-1">周月活跃比</p>
-                </div>
-                <div class="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center">
-                  <PhCheckCircle :size="24" class="text-green-400" />
-                </div>
-              </div>
+            <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
+              <p class="text-green-400 text-xs font-medium mb-1">留存率</p>
+              <p class="text-2xl font-bold text-white">{{ data.overview.mau > 0 ? Math.round((data.overview.wau / data.overview.mau) * 100) : 0 }}%</p>
+              <p class="text-slate-400 text-xs mt-1">周月活跃比</p>
             </div>
 
-            <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700">
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="text-purple-400 text-sm font-medium mb-1">平均使用</p>
-                  <p class="text-3xl font-bold text-white">{{ data.overview.sessions > 0 && data.overview.dau > 0 ? (data.overview.sessions / data.overview.dau).toFixed(1) : '0' }}</p>
-                  <p class="text-slate-400 text-sm mt-1">次/天/人</p>
-                </div>
-                <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center">
-                  <PhTrendUp :size="24" class="text-purple-400" />
-                </div>
-              </div>
+            <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
+              <p class="text-purple-400 text-xs font-medium mb-1">平均使用</p>
+              <p class="text-2xl font-bold text-white">{{ data.overview.sessions > 0 && data.overview.dau > 0 ? (data.overview.sessions / data.overview.dau).toFixed(1) : '0' }}</p>
+              <p class="text-slate-400 text-xs mt-1">次/天/人</p>
             </div>
           </div>
 
           <!-- Charts -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
             <!-- Trend Chart -->
-            <div class="bg-slate-800/50 rounded-2xl p-6 md:p-8 border border-slate-700">
-              <div class="flex items-center justify-between mb-6">
-                <div>
-                  <h2 class="text-2xl font-bold text-white mb-1">活跃趋势</h2>
-                  <p class="text-slate-400 text-sm">用户活跃度与启动次数变化</p>
-                </div>
-                <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
-                  <PhChartLineUp :size="20" class="text-blue-400" />
-                </div>
+            <div class="bg-slate-800/50 rounded-xl p-5 border border-slate-700">
+              <div class="mb-4">
+                <h2 class="text-xl font-bold text-white mb-1">活跃趋势</h2>
+                <p class="text-slate-400 text-xs">用户活跃度与启动次数变化</p>
               </div>
               <TrendChart :data="data.trend" />
             </div>
 
             <!-- OS Distribution -->
-            <div class="bg-slate-800/50 rounded-2xl p-6 md:p-8 border border-slate-700">
-              <div class="flex items-center justify-between mb-6">
-                <div>
-                  <h2 class="text-2xl font-bold text-white mb-1">操作系统分布</h2>
-                  <p class="text-slate-400 text-sm">用户使用的操作系统占比</p>
-                </div>
-                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
-                  <PhDesktop :size="20" class="text-purple-400" />
-                </div>
+            <div class="bg-slate-800/50 rounded-xl p-5 border border-slate-700">
+              <div class="mb-4">
+                <h2 class="text-xl font-bold text-white mb-1">操作系统分布</h2>
+                <p class="text-slate-400 text-xs">用户使用的操作系统占比</p>
               </div>
               <DistributionChart :data="data.devices" label-key="osType" />
             </div>
           </div>
 
           <!-- App Version Distribution -->
-          <div class="bg-slate-800/50 rounded-2xl p-6 md:p-8 border border-slate-700">
-            <div class="flex items-center justify-between mb-6">
-              <div>
-                <h2 class="text-2xl font-bold text-white mb-1">应用版本分布</h2>
-                <p class="text-slate-400 text-sm">各版本的设备数量统计</p>
-              </div>
-              <div class="w-10 h-10 rounded-lg bg-cyan-500/20 flex items-center justify-center">
-                <PhNumberFour :size="20" class="text-cyan-400" />
-              </div>
+          <div class="bg-slate-800/50 rounded-xl p-5 border border-slate-700">
+            <div class="mb-4">
+              <h2 class="text-xl font-bold text-white mb-1">应用版本分布</h2>
+              <p class="text-slate-400 text-xs">各版本的设备数量统计</p>
             </div>
             <DistributionChart :data="data.appVersions" label-key="version" />
           </div>
