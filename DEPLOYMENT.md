@@ -103,8 +103,8 @@ npx wrangler pages project create cf-monitor --production-branch=main
 然后部署：
 
 ```bash
-# 部署到指定项目
-npx wrangler pages deploy dist --project-name=cf-monitor
+# 部署到指定项目（--branch=main 确保部署到生产环境）
+npx wrangler pages deploy dist --project-name=cf-monitor --branch=main
 ```
 
 **注意：**
@@ -209,7 +209,7 @@ npx wrangler pages deploy dist --project-name=cf-monitor
 
 3. 始终使用 `--project-name` 参数部署：
    ```bash
-   npx wrangler pages deploy dist --project-name=cf-monitor
+   npx wrangler pages deploy dist --project-name=cf-monitor --branch=main
    ```
 
 ### Worker 部署失败

@@ -79,11 +79,14 @@ npm run build
 # 创建 Pages 项目（仅首次需要）
 npx wrangler pages project create cf-monitor --production-branch=main
 
-# 部署到 Cloudflare Pages（务必指定项目名称）
-npx wrangler pages deploy dist --project-name=cf-monitor
+# 部署到 Cloudflare Pages（务必指定项目名称和生产分支）
+npx wrangler pages deploy dist --project-name=cf-monitor --branch=main
 ```
 
-**注意：** 使用 `--project-name=cf-monitor` 确保部署到正确的项目，避免创建重复项目。生产域名为 `cf-monitor.pages.dev`。
+**注意：**
+- 使用 `--project-name=cf-monitor` 确保部署到正确的项目，避免创建重复项目
+- 使用 `--branch=main` 确保部署到生产环境
+- 生产域名为 `cf-monitor.pages.dev`
 
 ### 3. 接入应用
 
