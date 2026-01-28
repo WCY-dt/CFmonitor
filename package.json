@@ -1,0 +1,22 @@
+{
+  "name": "cf-monitor",
+  "version": "1.0.0",
+  "description": "Cloudflare Workers based analytics tool for desktop applications",
+  "private": true,
+  "scripts": {
+    "dev": "cd dashboard && npm run dev",
+    "build": "cd dashboard && npm run build",
+    "deploy:worker": "cd worker && wrangler deploy",
+    "deploy:dashboard": "cd dashboard && wrangler pages deploy dist",
+    "db:create": "cd worker && wrangler d1 create cf-monitor-db",
+    "db:migrate": "cd worker && wrangler d1 migrations apply cf-monitor-db"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241127.0",
+    "typescript": "^5.7.2",
+    "wrangler": "^3.94.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

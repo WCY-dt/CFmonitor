@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.env
+.dev.vars
+*.log
+.DS_Store
+.wrangler/
+worker/.wrangler/
+
+# SDK build
+sdk/dist/
+sdk/node_modules/
+
+# Dashboard build
+dashboard/dist/
+dashboard/node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

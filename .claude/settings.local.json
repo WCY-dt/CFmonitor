@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__plugin_context7_context7__resolve-library-id",
+      "mcp__plugin_context7_context7__query-docs",
+      "Bash(wrangler deployments list:*)",
+      "Bash(wrangler d1 migrations list:*)",
+      "Bash(wrangler d1 info:*)",
+      "Bash(wrangler d1 migrations apply:*)",
+      "Bash(curl:*)",
+      "Bash(npx wrangler deploy:*)",
+      "Bash(npm run build:*)",
+      "Bash(npx wrangler pages deploy:*)",
+      "Bash(npx wrangler d1 migrations apply:*)",
+      "Bash(wrangler d1 list:*)",
+      "Bash(wrangler d1 delete:*)",
+      "Bash(wrangler d1 create:*)",
+      "Bash(wrangler deploy:*)",
+      "Bash(npm install:*)",
+      "Bash(npx wrangler pages project create:*)",
+      "Bash(npx wrangler pages domains list:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

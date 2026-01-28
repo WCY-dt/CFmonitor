@@ -1,0 +1,16 @@
+name = "cf-monitor-api"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+
+# D1 数据库绑定
+[[d1_databases]]
+binding = "DB"
+database_name = "cf-monitor-db"
+database_id = "555c86a3-3c9e-48e2-9a24-43aad881bf64"
+
+# 环境变量
+[vars]
+CORS_ORIGIN = "https://cf-monitor-983.pages.dev"
+
+# Node.js 兼容性
+node_compat = true
